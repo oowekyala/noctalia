@@ -164,7 +164,7 @@ void LockScreen::setLoginBoxServices(
   }
 }
 
-bool LockScreen::lock() {
+bool LockScreen::lock(LockGrace grace) {
   if (m_wayland == nullptr || m_renderContext == nullptr) {
     invalidateDesktopCaptures();
     notifyLockAborted();
@@ -183,8 +183,12 @@ bool LockScreen::lock() {
     return true;
   }
   m_lockedAtMillis = bootTimeMillis();
-  m_graceAllowed = true;
-  kLog.debug("lock requested, grace starts at {}", m_lockedAtMillis);
+  m_graceAllowed = grace == LockGrace::Allowed;
+  if (m_graceAllowed) {
+    kLog.debug("lock requested, grace starts at {}", m_lockedAtMillis);
+  } else {
+    kLog.debug("lock requested, no grace");
+  }
   if (m_wayland->extension<ShellGlobals>().sessionLockManager() == nullptr) {
     invalidateDesktopCaptures();
     kLog.warn("session lock protocol unavailable");

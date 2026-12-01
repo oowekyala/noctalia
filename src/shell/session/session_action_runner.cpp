@@ -198,9 +198,9 @@ namespace {
     return std::filesystem::is_directory("/sys/firmware/efi", ec) && process::commandExists("systemctl");
   }
 
-  [[nodiscard]] bool requestLock(LockScreen& lockScreen) {
+  [[nodiscard]] bool requestLock(LockScreen& lockScreen, LockGrace grace) {
     logActionContext("lock");
-    if (!lockScreen.lock()) {
+    if (!lockScreen.lock(grace)) {
       kLog.warn("lock: lock screen request failed");
       return false;
     }
@@ -312,7 +312,9 @@ std::function<bool()> SessionActionRunner::hookFor(std::string_view action) cons
   return {};
 }
 
-bool SessionActionRunner::lock() const { return requestLock(m_lockScreen); }
+bool SessionActionRunner::lock() const { return lock(LockGrace::Denied); }
+
+bool SessionActionRunner::lock(LockGrace grace) const { return requestLock(m_lockScreen, grace); }
 
 bool SessionActionRunner::requestSuspendDetached() const {
   logActionContext("suspend");

@@ -1287,7 +1287,7 @@ void Application::initSystemBusServices() {
               return;
             }
             // Deferred lock (no outputs yet) never reaches SessionLocked; do not block sleep.
-            // lock() re-armed grace above; a sleep-bound lock must never offer it.
+            // A sleep-bound lock must never offer grace (lock() denies it; this also revokes it).
             m_lockScreen.prepareForSleep();
             if (!m_lockScreen.isActive()) {
               m_releaseSleepDelayWhenLocked = false;

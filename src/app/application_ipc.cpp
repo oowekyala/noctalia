@@ -783,7 +783,7 @@ bool Application::runIdleAction(const IdleActionRequest& action) {
     if (!m_configService.isLockScreenEnabled()) {
       return true;
     }
-    return m_sessionActionRunner.lock();
+    return m_sessionActionRunner.lock(LockGrace::Allowed);
   case IdleActionKind::ScreenOff:
     return setOutputPower(false);
   case IdleActionKind::ScreenOn:

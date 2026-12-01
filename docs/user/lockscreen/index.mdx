@@ -59,9 +59,10 @@ External sleep with `lock_before_suspend = true` waits for the lock screen to sh
 
 ## Passwordless grace period
 
-With `grace_period_seconds` set to `1` to `60`, any key press or mouse movement over 5 px unlocks without a password for that long after locking, like hyprlock. It applies to idle locks too.
+With `grace_period_seconds` set to `1` to `60`, any key press or mouse movement over 5 px unlocks without a password for that long after an idle lock, like hyprlock.
 
 - It is opt-in; the default `0` always requires authentication.
+- Only idle locks allow it. A lock you request (the session menu, `noctalia msg session lock`, a keybind, `loginctl lock-session`) always requires authentication, since the click, key release or pointer motion that requested it would unlock it again.
 - Locks from `PrepareForSleep` or **Lock and Suspend** never allow passwordless unlock, and resuming revokes any remaining window. Time suspended counts toward expiry.
 
 ## Background and transitions

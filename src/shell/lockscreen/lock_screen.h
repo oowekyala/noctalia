@@ -36,6 +36,11 @@ class WaylandConnection;
 class WeatherService;
 enum class LockscreenTransition : std::uint8_t;
 
+// Whether a lock may offer the passwordless grace window (lockscreen.grace_period_seconds).
+// Only idle locks do: a lock the user asked for (session menu, IPC, keybind, logind) would
+// otherwise be undone by the very click, key release or pointer motion that requested it.
+enum class LockGrace : std::uint8_t { Denied, Allowed };
+
 class LockScreen {
 public:
   LockScreen();
@@ -52,7 +57,7 @@ public:
   void setLoginBoxServices(
       SessionActionRunner* sessionActions, MprisService* mpris, const WeatherService* weather, HttpClient* httpClient
   );
-  bool lock();
+  bool lock(LockGrace grace = LockGrace::Denied);
   void primeDesktopCaptures();
   void clearPrimedDesktopCaptures();
   void unlock();

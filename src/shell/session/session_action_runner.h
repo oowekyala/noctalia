@@ -2,12 +2,14 @@
 
 #include "config/config_types.h"
 
+#include <cstdint>
 #include <functional>
 #include <mutex>
 #include <string_view>
 
 class CompositorPlatform;
 class LockScreen;
+enum class LockGrace : std::uint8_t;
 
 struct SessionActionHooks {
   std::function<bool()> onLogout;
@@ -26,6 +28,7 @@ public:
   void setPowerConfig(const ShellSessionConfig::ShellSessionPowerConfig& power);
   void invoke(const SessionPanelActionConfig& cfg) const;
   bool lock() const;
+  bool lock(LockGrace grace) const;
   bool requestSuspendDetached() const;
   bool requestRebootDetached() const;
   bool requestRebootUefiDetached() const;
